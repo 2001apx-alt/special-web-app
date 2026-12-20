@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APX Studio — Documentary & Animated Video Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">APX Studio</span>
+      <span class="badge">v1.0.0</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnImportSample" class="btn btn-ghost">Load Sample</button>
+      <button id="btnImportJson" class="btn btn-ghost">Import JSON</button>
+      <button id="btnExportJson" class="btn btn-ghost">Save Project</button>
+      <button id="btnGatewayModal" class="btn btn-outline">Custom Gateway</button>
+      <button id="btnExportVideo" class="btn btn-primary">Export WebM</button>
+      <input id="fileImportJson" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: AI Storyboard Generator & Scene List -->
+    <aside class="panel sidebar-left">
+      <section class="card">
+        <div class="card-title">AI Storyboard Generator</div>
+        <label class="field">
+          <span>Topic / Documentary Prompt</span>
+          <textarea id="inputTopic" rows="3" placeholder="e.g., History of Nalanda University in Hindi"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Language</span>
+            <select id="selectLanguage">
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Style</span>
+            <select id="selectStyle">
+              <option value="Documentary">Documentary</option>
+              <option value="Animated Explainer">Animated Explainer</option>
+              <option value="Short Reel">Short Reel</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Scenes</span>
+            <select id="selectSceneCount">
+              <option value="3">3 scenes</option>
+              <option value="4" selected>4 scenes</option>
+              <option value="6">6 scenes</option>
+            </select>
+          </label>
+          <button id="btnGenerateScenes" class="btn btn-primary align-end">Generate</button>
+        </div>
+        <div id="generatorStatus" class="status-text">Ready — works offline or with a custom gateway.</div>
+      </section>
+
+      <section class="card scenes-card">
+        <div class="scenes-header">
+          <span class="card-title">Timeline Scenes</span>
+          <button id="btnAddScene" class="btn btn-sm btn-outline">+ Add</button>
+        </div>
+        <div id="sceneList" class="scene-list"></div>
+      </section>
+    </aside>
+
+    <!-- Center: Preview Stage & Transport -->
+    <section class="stage-column">
+      <div class="stage-toolbar">
+        <label class="inline-field">
+          <span>Aspect</span>
+          <select id="selectAspect">
+            <option value="16:9">16:9 (YouTube)</option>
+            <option value="9:16">9:16 (Shorts/Reels)</option>
+            <option value="1:1">1:1 (Square)</option>
+          </select>
+        </label>
+        <label class="inline-field">
+          <span>Grade</span>
+          <select id="selectFilter">
+            <option value="none">Clean</option>
+            <option value="cinema">Cinema Contrast</option>
+            <option value="sepia">Archival Sepia</option>
+            <option value="bw">Noir B&amp;W</option>
+          </select>
+        </label>
+        <span id="gatewayIndicator" class="gateway-pill">Gateway: Local Fallback</span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+        <div id="exportBanner" class="export-banner hidden">Rendering &amp; recording WebM...</div>
+      </div>
+
+      <div class="transport">
+        <button id="btnPlayPause" class="btn btn-primary">Play</button>
+        <button id="btnRestart" class="btn btn-ghost">Restart</button>
+        <input id="timelineScrubber" type="range" min="0" max="100" step="0.1" value="0" />
+        <span id="timeDisplay" class="time-display">00:00.0 / 00:00.0</span>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Scene Inspector -->
+    <aside class="panel sidebar-right">
+      <section class="card">
+        <div class="card-title">Scene Inspector</div>
+        <div id="inspectorBody">
+          <label class="field">
+            <span>Scene Title</span>
+            <input id="editTitle" type="text" />
+          </label>
+          <label class="field">
+            <span>Narration Script</span>
+            <textarea id="editNarration" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>On-Screen Caption</span>
+            <input id="editCaption" type="text" />
+          </label>
+          <label class="field">
+            <span>Visual Prompt / Notes</span>
+            <textarea id="editVisualPrompt" rows="2"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Duration (s)</span>
+              <input id="editDuration" type="number" min="1" max="60" step="0.5" />
+            </label>
+            <label class="field">
+              <span>Transition</span>
+              <select id="editTransition">
+                <option value="kenburns">Ken Burns Zoom</option>
+                <option value="fade">Cross Fade</option>
+                <option value="slide">Slide Left</option>
+                <option value="cut">Hard Cut</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row colors-row">
+            <label class="field">
+              <span>Start</span>
+              <input id="editBgStart" type="color" />
+            </label>
+            <label class="field">
+              <span>End</span>
+              <input id="editBgEnd" type="color" />
+            </label>
+            <label class="field">
+              <span>Accent</span>
+              <input id="editAccent" type="color" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Background Image (optional)</span>
+            <input id="editMediaFile" type="file" accept="image/*" />
+          </label>
+          <button id="btnClearMedia" class="btn btn-sm btn-ghost">Remove Scene Image</button>
+          <div class="inspector-actions">
+            <button id="btnMoveUp" class="btn btn-sm btn-outline">Move Up</button>
+            <button id="btnMoveDown" class="btn btn-sm btn-outline">Move Down</button>
+            <button id="btnDuplicateScene" class="btn btn-sm btn-outline">Duplicate</button>
+            <button id="btnDeleteScene" class="btn btn-sm btn-danger">Delete</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Custom Gateway Modal -->
+  <div id="gatewayModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gatewayModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="gatewayModalTitle">Custom AI Gateway Settings</h2>
+        <button id="btnCloseGateway" class="btn btn-sm btn-ghost">Close</button>
+      </div>
+      <p class="modal-note">
+        Connect any OpenAI-compatible gateway (OpenAI, OpenRouter, Groq, Ollama, or your own proxy).
+        Leave blank to use server <code>.env</code> credentials or local offline templates.
+      </p>
+      <label class="field">
+        <span>Base URL</span>
+        <input id="gwBaseUrl" type="url" placeholder="https://api.openai.com/v1" />
+      </label>
+      <label class="field">
+        <span>Model Name</span>
+        <input id="gwModel" type="text" placeholder="gpt-4o-mini" />
+      </label>
+      <label class="field">
+        <span>API Key (stored locally in browser only)</span>
+        <input id="gwApiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      </label>
+      <div class="preset-row">
+        <button type="button" class="btn btn-sm btn-ghost preset-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+        <button type="button" class="btn btn-sm btn-ghost preset-btn" data-url="https://openrouter.ai/api/v1" data-model="openai/gpt-4o-mini">OpenRouter</button>
+        <button type="button" class="btn btn-sm btn-ghost preset-btn" data-url="https://api.groq.com/openai/v1" data-model="llama-3.3-70b-versatile">Groq</button>
+        <button type="button" class="btn btn-sm btn-ghost preset-btn" data-url="http://localhost:11434/v1" data-model="llama3.2">Ollama</button>
+      </div>
+      <div class="modal-footer">
+        <button id="btnClearGateway" class="btn btn-ghost">Clear</button>
+        <button id="btnSaveGateway" class="btn btn-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/sceneUtils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
