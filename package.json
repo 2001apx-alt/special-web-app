@@ -1,0 +1,24 @@
+{
+  "name": "special-web-app",
+  "version": "1.0.0",
+  "description": "Open-source documentary, animated video, and timeline video editor web app with a custom OpenAI-compatible AI gateway.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "video-editor",
+    "documentary",
+    "animation",
+    "ai-gateway",
+    "canvas",
+    "webm",
+    "open-source"
+  ],
+  "author": "Aditya Prakash",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

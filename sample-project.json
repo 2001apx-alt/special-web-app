@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "title": "Sample Hindi Documentary — Nalanda",
+  "scenes": [
+    {
+      "id": "nalanda_1",
+      "title": "प्राचीन नालंदा की शुरुआत",
+      "narration": "जब दुनिया के कई हिस्सों में विश्वविद्यालयों का अस्तित्व भी नहीं था, तब बिहार में नालंदा चमक रहा था।",
+      "caption": "नालंदा: दुनिया के सबसे पुराने ज्ञान केंद्रों में से एक",
+      "visualPrompt": "Wide cinematic reconstruction of ancient brick monastery at sunrise",
+      "duration": 5,
+      "transition": "kenburns",
+      "bgStart": "#111827",
+      "bgEnd": "#3b1318",
+      "accent": "#e63946"
+    },
+    {
+      "id": "nalanda_2",
+      "title": "विश्व भर से आए छात्र",
+      "narration": "चीन, कोरिया, तिब्बत और मध्य एशिया से हजारों छात्र यहाँ अध्ययन करने आते थे।",
+      "caption": "दुनिया भर के विद्वानों का संगम",
+      "visualPrompt": "Animated trade and scholar route map converging toward Bihar",
+      "duration": 5,
+      "transition": "fade",
+      "bgStart": "#0f172a",
+      "bgEnd": "#1e3a5f",
+      "accent": "#38bdf8"
+    },
+    {
+      "id": "nalanda_3",
+      "title": "धर्मगंज पुस्तकालय",
+      "narration": "इसके विशाल पुस्तकालय में लाखों पांडुलिपियाँ रखी थीं, जिनमें दर्शन, खगोलशास्त्र और चिकित्सा का ज्ञान था।",
+      "caption": "धर्मगंज: ज्ञान और पांडुलिपियों का विशाल संग्रह",
+      "visualPrompt": "Warm animated scroll lighting with gentle camera pan",
+      "duration": 6,
+      "transition": "slide",
+      "bgStart": "#1f1512",
+      "bgEnd": "#111827",
+      "accent": "#f59e0b"
+    }
+  ]
+}
